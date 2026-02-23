@@ -166,3 +166,25 @@ export async function updateMyProfile(profileData) {
   const { data } = await apiClient.put('/profile/me', profileData);
   return data;
 }
+
+// ─── Favourite APIs (protected) ───────────────────────────
+
+export async function getMyFavourites() {
+  const { data } = await apiClient.get('/favourites');
+  return data;
+}
+
+export async function getMyFavouriteIds() {
+  const { data } = await apiClient.get('/favourites/ids');
+  return data;
+}
+
+export async function toggleFavourite(recipeId) {
+  const { data } = await apiClient.post(`/favourites/${recipeId}/toggle`);
+  return data;
+}
+
+export async function rateRecipe(recipeId, { score, comment }) {
+  const { data } = await apiClient.post(`/favourites/${recipeId}/rate`, { score, comment });
+  return data;
+}

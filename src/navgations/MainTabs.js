@@ -5,13 +5,13 @@ import { useTheme } from '../hooks/useTheme';
 
 import HomeScreen from '../screens/HomeScreen';
 import GroceryScreen from '../screens/GroceryScreen';
+import RecipesScreen from '../screens/RecipesScreen';
 import PlaceholderScreen from '../components/PlaceholderScreen';
 import AdminPanel from '../screens/AdminPanel';
 import { getUserData } from '../services/tokenStorage';
 
 const Tab = createBottomTabNavigator();
 
-const RecipesPlaceholder = () => <PlaceholderScreen title="Recipes" />;
 const MealPlanPlaceholder = () => <PlaceholderScreen title="Meal Planner" />;
 const NutritionPlaceholder = () => <PlaceholderScreen title="Nutrition" />;
 
@@ -63,7 +63,7 @@ export default function MainTabs() {
         component={GroceryScreen}
         options={{ tabBarLabel: 'Grocery' }}
       />
-      <Tab.Screen name="Recipes" component={RecipesPlaceholder} />
+      <Tab.Screen name="Recipes" component={RecipesScreen} />
       <Tab.Screen
         name="MealPlan"
         component={MealPlanPlaceholder}

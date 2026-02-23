@@ -10,6 +10,7 @@ import ForgotPasswordScreen from './src/screens/ForgotPasswordScreen';
 import VerifyOTPScreen from './src/screens/VerifyOTPScreen';
 import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import EditProfileScreen from './src/screens/EditProfileScreen';
+import CookingScreen from './src/screens/CookingScreen';
 import MainTabs from './src/navgations/MainTabs';
 
 const Stack = createNativeStackNavigator();
@@ -57,6 +58,11 @@ export default function App() {
           <Stack.Screen
             name="EditProfile"
             component={EditProfileScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Cooking"
+            component={CookingScreen}
             options={{ headerShown: false }}
           />
         </Stack.Navigator>
