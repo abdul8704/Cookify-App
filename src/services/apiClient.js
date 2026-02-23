@@ -120,6 +120,10 @@ apiClient.interceptors.response.use(
       processQueue(refreshError, null);
       await clearTokens();
 
+      // Redirect to Login screen
+      const { resetToLogin } = await import('./navigationRef');
+      resetToLogin();
+
       return Promise.reject(refreshError);
     } finally {
       isRefreshing = false;

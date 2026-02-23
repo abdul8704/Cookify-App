@@ -188,3 +188,81 @@ export async function rateRecipe(recipeId, { score, comment }) {
   const { data } = await apiClient.post(`/favourites/${recipeId}/rate`, { score, comment });
   return data;
 }
+
+// ─── Nutrition / Calorie Tracking APIs (protected) ────────
+
+export async function getNutritionGoals() {
+  const { data } = await apiClient.get('/nutrition/goals');
+  return data;
+}
+
+export async function updateNutritionGoals(goalsData) {
+  const { data } = await apiClient.put('/nutrition/goals', goalsData);
+  return data;
+}
+
+export async function getDailyIntake(date) {
+  const params = date ? { date } : {};
+  const { data } = await apiClient.get('/nutrition/intake', { params });
+  return data;
+}
+
+export async function addMealEntry(payload) {
+  const { data } = await apiClient.post('/nutrition/intake/meal', payload);
+  return data;
+}
+
+export async function updateMealEntry(payload) {
+  const { data } = await apiClient.patch('/nutrition/intake/meal', payload);
+  return data;
+}
+
+export async function removeMealEntry({ date, mealType, mealEntryId }) {
+  const { data } = await apiClient.delete('/nutrition/intake/meal', {
+    data: { date, mealType, mealEntryId },
+  });
+  return data;
+}
+
+export async function searchRecipesForMeal(query) {
+  const { data } = await apiClient.get('/recipes', { params: { search: query } });
+  return data;
+}
+
+// ─── Meal Schedule APIs (protected) ───────────────────────
+
+export async function getMealSchedule(date) {
+  const params = date ? { date } : {};
+  const { data } = await apiClient.get('/meal-schedule', { params });
+  return data;
+}
+
+export async function getMealScheduleRange(start, end) {
+  const { data } = await apiClient.get('/meal-schedule/range', { params: { start, end } });
+  return data;
+}
+
+export async function addScheduledMeal({ date, recipeId, mealSlot }) {
+  const { data } = await apiClient.post('/meal-schedule/meal', { date, recipeId, mealSlot });
+  return data;
+}
+
+export async function removeScheduledMeal({ date, mealId }) {
+  const { data } = await apiClient.delete('/meal-schedule/meal', { data: { date, mealId } });
+  return data;
+}
+
+export async function completeScheduledMeal({ date, mealId }) {
+  const { data } = await apiClient.patch('/meal-schedule/meal/complete', { date, mealId });
+  return data;
+}
+
+export async function uncompleteScheduledMeal({ date, mealId }) {
+  const { data } = await apiClient.patch('/meal-schedule/meal/uncomplete', { date, mealId });
+  return data;
+}
+
+export async function getTodayPendingMeals() {
+  const { data } = await apiClient.get('/meal-schedule/today/pending');
+  return data;
+}

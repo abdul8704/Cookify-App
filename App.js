@@ -11,14 +11,16 @@ import VerifyOTPScreen from './src/screens/VerifyOTPScreen';
 import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import EditProfileScreen from './src/screens/EditProfileScreen';
 import CookingScreen from './src/screens/CookingScreen';
+import NutritionGoalsScreen from './src/screens/NutritionGoalsScreen';
 import MainTabs from './src/navgations/MainTabs';
+import { navigationRef } from './src/services/navigationRef';
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <ThemeProvider>
-      <NavigationContainer>
+      <NavigationContainer ref={navigationRef}>
         <Stack.Navigator initialRouteName="Splash">
           <Stack.Screen
             name="Splash"
@@ -63,6 +65,11 @@ export default function App() {
           <Stack.Screen
             name="Cooking"
             component={CookingScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="NutritionGoals"
+            component={NutritionGoalsScreen}
             options={{ headerShown: false }}
           />
         </Stack.Navigator>

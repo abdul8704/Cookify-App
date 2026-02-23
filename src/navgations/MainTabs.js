@@ -6,14 +6,15 @@ import { useTheme } from '../hooks/useTheme';
 import HomeScreen from '../screens/HomeScreen';
 import GroceryScreen from '../screens/GroceryScreen';
 import RecipesScreen from '../screens/RecipesScreen';
+import NutritionScreen from '../screens/NutritionScreen';
 import PlaceholderScreen from '../components/PlaceholderScreen';
+import MealPlanScreen from '../screens/MealPlanScreen';
 import AdminPanel from '../screens/AdminPanel';
 import { getUserData } from '../services/tokenStorage';
 
 const Tab = createBottomTabNavigator();
 
-const MealPlanPlaceholder = () => <PlaceholderScreen title="Meal Planner" />;
-const NutritionPlaceholder = () => <PlaceholderScreen title="Nutrition" />;
+
 
 export default function MainTabs() {
   const [isAdmin, setIsAdmin] = useState(false);
@@ -66,12 +67,12 @@ export default function MainTabs() {
       <Tab.Screen name="Recipes" component={RecipesScreen} />
       <Tab.Screen
         name="MealPlan"
-        component={MealPlanPlaceholder}
+        component={MealPlanScreen}
         options={{ tabBarLabel: 'Plan' }}
       />
       <Tab.Screen
         name="Nutrition"
-        component={NutritionPlaceholder}
+        component={NutritionScreen}
         options={{ tabBarLabel: 'Stats' }}
       />
       {isAdmin && (
